@@ -34,6 +34,10 @@ Die tkinter Umgebung zur Ein- / Ausgabe kann nicht mit Unittests getestet werden
 
 Alle anderen Klassen werden mit Unittests versehen und getestet.
 
+Mit radon die Metriken testen:
+`radon cc .` Cyclomatic Complexity: sollte nichts > C anzeigen, sonst refactoring
+`radon mi .` Maintainability Index: sollte nichts > A anzeigen, sonst refactoring
+
 ### Test-Status
 
 [![Python application](https://github.com/lka/excel2zugferd/actions/workflows/python-app.yml/badge.svg)](https://github.com/lka/excel2zugferd/actions/workflows/python-app.yml)
