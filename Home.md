@@ -35,8 +35,8 @@ Die tkinter Umgebung zur Ein- / Ausgabe kann nicht mit Unittests getestet werden
 Alle anderen Klassen werden mit Unittests versehen und getestet.
 
 Mit radon die Metriken testen:
-`radon cc .` Cyclomatic Complexity: sollte nichts > C anzeigen, sonst refactoring
-`radon mi .` Maintainability Index: sollte nichts > A anzeigen, sonst refactoring
+- `radon cc .` Cyclomatic Complexity: sollte nichts > C anzeigen, sonst refactoring
+- `radon mi .` Maintainability Index: sollte nichts > A anzeigen, sonst refactoring
 
 ### Test-Status
 
