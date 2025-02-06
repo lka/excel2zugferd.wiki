@@ -34,13 +34,18 @@ Die tkinter Umgebung zur Ein- / Ausgabe kann nicht mit Unittests getestet werden
 
 Alle anderen Klassen werden mit Unittests versehen und getestet.
 
-Mit radon die Metriken testen:
-- `radon cc .` Cyclomatic Complexity: sollte nichts > C anzeigen, sonst refactoring
-- `radon mi .` Maintainability Index: sollte nichts > A anzeigen, sonst refactoring
-
 ### Test-Status
 
 [![Python application](https://github.com/lka/excel2zugferd/actions/workflows/python-app.yml/badge.svg)](https://github.com/lka/excel2zugferd/actions/workflows/python-app.yml)
+
+### Verbesserung der Codequalität
+
+Mit radon die Metriken testen:
+- `radon cc .` Cyclomatic Complexity: sollte nichts > A anzeigen, sonst refactoring
+- `radon mi .` Maintainability Index: sollte nichts > A anzeigen, sonst refactoring
+
+Mit flake 8 prüfen
+- `flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics --exclude .venv,.tox`
 
 ## Implementation
 
@@ -58,9 +63,15 @@ Ich habe daraus den Font `DejaVuSansCondensed` gewählt und in allen Ausprägung
 
 ## Erstellen einer Windows exe
 
+### mit Hilfe des pyinstallers
+
 `pyinstaller .\excel2zugferd.py --noconsole --add-data _internal/Fonts:Fonts --add-data ./.venv/Lib/site-packages/drafthorse/schema:drafthorse/schema --add-data _internal/version.json:. --add-data _internal/sRGB2014.icc:. --noconfirm`
 
-### Credits and License
+### danach mit dem wix toolset v5.0.2 ein Setupfile erstellen
+
+`wix build .\excel2zugferd.wxs -d ProductVersion="0.21.2.0" -o excel2zugferd_setup_x6432_0.21.2.0.msi`
+
+## Credits and License
 
 #### pandas
 
