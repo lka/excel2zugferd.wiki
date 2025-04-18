@@ -61,15 +61,23 @@ For your convenience, the author of the original PyFPDF has collected 96 TTF fil
 
 Ich habe daraus den Font `DejaVuSansCondensed` gewählt und in allen Ausprägungenen eingebettet.
 
-## Erstellen einer Windows exe
+## Erstellen einer Windows Installations-Datei
 
 ### mit Hilfe des pyinstallers
 
 `pyinstaller .\excel2zugferd.py --noconsole --add-data _internal/Fonts:Fonts --add-data ./.venv/Lib/site-packages/drafthorse/schema:drafthorse/schema --add-data _internal/version.json:. --add-data _internal/sRGB2014.icc:. --noconfirm`
 
-### danach mit dem wix toolset v5.0.2 ein Setupfile erstellen
+### danach mit dem neuesten wix toolset ein Setupfile erstellen
 
 `wix build .\excel2zugferd.wxs -d ProductVersion="0.21.2.0" -o excel2zugferd_setup_x6432_0.21.2.0.msi`
+
+### dann wird das Programm für winget mit dem neuesten wingetcreate bereit gestellt
+
+`Invoke-WebRequest -Uri https://aka.ms/wingetcreate/latest -OutFile wingetcreate.exe`
+`.\wingetcreate.exe update $packageId --version $packageVersion --urls "$installerUrl" --submit --token $gitToken`
+
+#### ACHTUNG: der eigene Fork von microsoft/winget-pkgs muss dafür ziemlich synchron sein (< 1000 commits behind), sonst gibt es den Fehlercode 422
+#### ACHTUNG: Der WIN_GET_CREATE Token hat ein Verfallsdatum und muss regelmäßig erneuert werden.
 
 ## Credits and License
 
