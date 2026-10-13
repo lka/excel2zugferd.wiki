@@ -69,7 +69,7 @@ Ich habe daraus den Font `DejaVuSansCondensed` gewählt und in allen Ausprägung
 
 ### danach mit dem neuesten wix toolset ein Setupfile erstellen
 
-`wix build .\excel2zugferd.wxs -d ProductVersion="0.21.2.0" -o excel2zugferd_setup_x6432_0.21.2.0.msi`
+`wix build -acceptEula wix7 .\excel2zugferd.wxs -d ProductVersion="0.21.2.0" -o excel2zugferd_setup_x6432_0.21.2.0.msi`
 
 ### dann wird das Programm für winget mit dem neuesten wingetcreate bereit gestellt
 
