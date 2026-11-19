@@ -67,6 +67,8 @@ Ich habe daraus den Font `DejaVuSansCondensed` gewählt und in allen Ausprägung
 
 `pyinstaller .\excel2zugferd.py --noconsole --add-data _internal/Fonts:Fonts --add-data ./.venv/Lib/site-packages/drafthorse/schema:drafthorse/schema --add-data _internal/version.json:. --add-data _internal/sRGB2014.icc:. --noconfirm`
 
+- Wenn eine neue Version des Setup-Programms herauskommt, meckert der Virenscanner bei der Ausführung, dass das eine Datei sei, die einen Virus enthalten könnte, das ist die am Anfang fehlende Hash-Signatur für das Python Setup. Ich sage dann "Download beibehalten" und lasse das Ganze vom Virenprogramm im Internet Scannen. Nach ca. 14 Tagen hat sich das bisher immer gegeben.
+
 ### danach mit dem neuesten wix toolset ein Setupfile erstellen
 
 `wix build -acceptEula wix7 .\excel2zugferd.wxs -d ProductVersion="0.21.2.0" -o excel2zugferd_setup_x6432_0.21.2.0.msi`
